@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tournament Registration | Mtubatuba Gaming Hub</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.form-wrap{max-width:650px;margin:35px auto;padding:25px;background:#0b1730;border:1px solid #168cff;border-radius:14px}
+label{display:block;margin:16px 0 6px;font-weight:bold}
+input,select{width:100%;padding:12px;border-radius:7px;border:1px solid #31527b;background:#050b18;color:white;font:inherit}
+.notice{color:#a9bad4;font-size:.92rem}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">MGH<span>✦</span></a><nav><a href="index.html">Home</a><a href="index.html#tournaments">Tournaments</a></nav></header>
+<main class="section">
+<div class="section-heading"><p class="eyebrow">PLAY • COMPETE • CONNECT</p><h1 style="font-size:clamp(2rem,6vw,3.5rem)">TOURNAMENT<br><span style="color:#16d5ff">REGISTRATION</span></h1><p>Mtubatuba Gaming Hub</p></div>
+<div class="form-wrap">
+<h2>Player details</h2>
+<p class="notice">Preview only: this form does not send or save entries yet. A secure form service must be connected before real registrations are accepted.</p>
+<form id="registrationForm">
+<label for="playerName">Full name</label><input id="playerName" name="playerName" required>
+<label for="gamingName">Gaming username</label><input id="gamingName" name="gamingName" required>
+<label for="email">Email address</label><input id="email" name="email" type="email" required>
+<label for="game">Choose your game</label>
+<select id="game" name="game" required><option selected>EA SPORTS FC Mobile</option><option>eFootball</option><option>Free Fire</option><option>Other</option></select>
+<button class="button" type="submit">Preview registration</button>
+</form>
+<p class="notice" id="message" aria-live="polite"></p>
+</div></main>
+<footer><strong>MTUBATUBA GAMING HUB</strong><p>PLAY • COMPETE • CONNECT</p></footer>
+<script>
+document.getElementById('registrationForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('message').textContent='Preview only — your details have not been sent or stored.';});
+</script></body></html>
