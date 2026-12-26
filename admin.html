@@ -62,6 +62,67 @@ a { text-decoration: none; }
 <a href="index.html">
 <button>BACK TO HOMEPAGE</button>
 </a>
+<div id="admin-login" style="display:none;">
+    <h2>Mtubatuba Gaming Admin Login</h2>
+      <input id="email" type="email" placeholder="Admin email">
+        <input id="password" type="password" placeholder="Password">
+          <button id="login">Login</button>
+            <p id="error"></p>
+            </div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
+  import {
+    getAuth,
+      signInWithEmailAndPassword,
+        onAuthStateChanged,
+          signOut
+          } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+          const firebaseConfig = {
+            apiKey: "AIzaSyDmt45l23ro-tydXGIvhRL4__YM3eB6a7Q",
+              authDomain: "mtubatubagaming.firebaseapp.com",
+                projectId: "mtubatubagaming",
+                  storageBucket: "mtubatubagaming.firebasestorage.app",
+                    messagingSenderId: "865467671491",
+                      appId: "1:865467671491:web:de23b93bdec4ad2e28d376"
+                      };
+
+                      const app = initializeApp(firebaseConfig);
+                      const auth = getAuth(app);
+
+                      const allowedAdminUids = [
+                        "lDjzqvMM5HM8fHo5rieBz2E7Be13",
+                          "K5HIGGpJricBooe8KjN6gXNhpJr2"
+                          ];
+
+                          const loginBox = document.getElementById("admin-login");
+                          const email = document.getElementById("email");
+                          const password = document.getElementById("password");
+                          const loginButton = document.getElementById("login");
+                          const error = document.getElementById("error");
+
+                          loginBox.style.display = "flex";
+
+                          loginButton.addEventListener("click", async () => {
+                            try {
+                                error.textContent = "";
+                                    await signInWithEmailAndPassword(
+                                          auth, email.value.trim(), password.value
+                                              );
+                                                } catch (e) {
+                                                    error.textContent = "Login failed. Check your details.";
+                                                      }
+                                                      });
+
+                                                      onAuthStateChanged(auth, async (user) => {
+                                                        if (user && allowedAdminUids.includes(user.uid)) {
+                                                            loginBox.style.display = "none";
+                                                              } else {
+                                                                  if (user) await signOut(auth);
+                                                                      loginBox.style.display = "flex";
+                                                                        }
+                                                                        });
+                                                                        </script>
 </body>
 </html>
